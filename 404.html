@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abriendo record…</title>
+  <title>Opening record…</title>
   <style>
     body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0;
            display: flex; min-height: 100vh; align-items: center; justify-content: center;
@@ -19,30 +19,29 @@
 <body>
   <div class="card">
     <div class="spin"></div>
-    <p id="msg">Abriendo el record…</p>
+    <p id="msg">Opening the record…</p>
     <p><small id="sub"></small></p>
   </div>
 
   <script>
   // ===========================================================================
-  // Fallback web (CASO B — sin app): el host recibe el deep link y REDIRIGE al
-  // record real en ProjectSight web, conservando el query tal cual.
+  // Web fallback (CASE B — no app): the host receives the deep link and REDIRECTS
+  // to the real record in ProjectSight web, preserving the query as-is.
   //
-  // En un iPhone CON la app instalada, el OS abre la app por la Universal Link
-  // antes de que esta página cargue, así que este script solo corre cuando NO
-  // hubo intercepción: sin app, en escritorio, o navegando en el mismo dominio
-  // dentro de Safari. GitHub Pages es estático (no hay 302 de servidor), así que
-  // hacemos el redirect del lado navegador. GitHub sirve este 404.html para
-  // cualquier ruta que no exista — /web/RecordOpener.aspx no es un archivo real,
-  // por eso entra aquí; los archivos de /.well-known/ SÍ existen y no pasan por aquí.
+  // On an iPhone WITH the app installed, the OS opens the app via the Universal Link
+  // before this page loads, so this script only runs when there was NO interception:
+  // no app, on desktop, or navigating within the same domain in Safari. GitHub Pages
+  // is static (no server-side 302), so we do the redirect on the browser side. GitHub
+  // serves this 404.html for any path that does not exist — /web/RecordOpener.aspx is
+  // not a real file, so it lands here; the /.well-known/ files DO exist and don't.
   //
-  // Formato real del link (el que emite el web):
-  //   /web/app/{Tipo}?orgid=..&projid=..&Action=..&PDT=<tipo>&PKID=<id>&OVRO=..
-  // El tipo va en la ruta ({Tipo}) y también como PDT en el query. Conservamos la
-  // ruta y el query tal cual y solo cambiamos el dominio al real.
+  // Real link format (the one the web emits):
+  //   /web/app/{Type}?orgid=..&projid=..&Action=..&PDT=<type>&PKID=<id>&OVRO=..
+  // The type is in the path ({Type}) and also as PDT in the query. We keep the path
+  // and query as-is and only swap the domain to the real one.
   // ===========================================================================
 
-  // Entorno donde viven estos records de prueba: staging.
+  // Environment where these test records live: staging.
   var WEB_ORIGIN = 'https://staging.projectsightapp.trimble.com';
 
   (function () {
@@ -50,26 +49,26 @@
     var sub = document.getElementById('sub');
     var q = new URLSearchParams(location.search);
 
-    // Mínimo para abrir un record: PDT (tipo) y PKID (id). Si falta alguno, no
-    // redirigimos a ciegas.
+    // Minimum to open a record: PDT (type) and PKID (id). If either is missing, do
+    // not redirect blindly.
     var pdt  = q.get('PDT');
     var pkid = q.get('PKID');
     var ok = pdt && pkid && /^[0-9]+$/.test(pdt) && /^[0-9]+$/.test(pkid);
 
     if (!ok) {
       document.querySelector('.spin').style.display = 'none';
-      msg.textContent = 'Enlace no reconocido';
+      msg.textContent = 'Link not recognized';
       sub.textContent = location.pathname + location.search;
       return;
     }
 
-    // RecordOpener.aspx es el endpoint REAL type-agnostic del web (302 -> auth -> record); abre
-    // cualquier tipo por PDT+PKID sin nombre de tipo en la ruta. Conservamos el query y redirigimos ahí,
-    // sin importar por qué ruta entró el link a este host.
+    // RecordOpener.aspx is the REAL type-agnostic web endpoint (302 -> auth -> record); it opens
+    // any type by PDT+PKID with no type name in the path. We keep the query and redirect there,
+    // regardless of which path the link came into this host through.
     var url = WEB_ORIGIN + '/web/RecordOpener.aspx' + location.search;
 
-    sub.innerHTML = 'Si no redirige, <a href="' + url + '">abre el record aquí</a>.';
-    // replace() para no dejar el host de prueba en el historial del navegador.
+    sub.innerHTML = 'If it does not redirect, <a href="' + url + '">open the record here</a>.';
+    // replace() so the test host is not left in the browser history.
     location.replace(url);
   })();
   </script>
