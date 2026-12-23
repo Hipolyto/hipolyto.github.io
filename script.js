@@ -3,8 +3,8 @@
 const localTime = document.getElementById("local-time");
 const utcTime = document.getElementById("utc-time");
 const localZone = document.getElementById("local-zone");
-const localFormatter = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-const utcFormatter = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" });
+const localFormatter = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const utcFormatter = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" });
 
 localZone.textContent = localFormatter.resolvedOptions().timeZone.replaceAll("_", " ");
 

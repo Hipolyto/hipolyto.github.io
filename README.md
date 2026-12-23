@@ -1,25 +1,27 @@
-# Hipolyto Obeso · Web personal
+# Hipolyto Obeso · Personal website
 
-Sitio: https://hipolyto.github.io/
+Website: https://hipolyto.github.io/
 
-Portafolio en español con tarjetas, fondo oscuro y acentos turquesa. Presenta un perfil de ingeniería de IA, .NET y Azure sin listar empleadores ni clientes.
+An English portfolio with dark cards and teal accents, focused on AI engineering, .NET, and Azure. It does not list employers or clients.
 
-## Editar
+## Editing
 
-- `index.html`: presentación, habilidades, enlaces y descripciones de proyectos.
-- `styles.css`: diseño adaptable, colores y estados interactivos.
-- `script.js`: relojes local/UTC, botón de acento y apertura del diálogo de proyectos.
-- `assets/hipolyto.jpg`: foto tomada del perfil público de GitHub de Hipolyto.
-- `favicon.svg`: icono del sitio.
+- `index.html`: introduction, skills, contact links, and project descriptions.
+- `styles.css`: responsive layout, colors, and interactive states.
+- `script.js`: local/UTC clocks, accent toggle, and project dialog opener.
+- `assets/hipolyto.jpg`: portrait from Hipolyto’s public GitHub profile.
+- `favicon.svg`: site icon.
 
-Las descripciones de proyectos son resúmenes generales. No se publican los CV originales, nombres de empleadores, información interna ni métricas de clientes. Los enlaces a repositorios apuntan al perfil público de GitHub; no todos los proyectos descritos tienen repositorio público.
+LinkedIn and email links use the contact details in the owner’s CV. The email card opens the visitor’s email application; the site does not send messages itself. Keep the icon links, visible email, and contact card destination consistent when editing.
 
-## Vista previa y publicación
+Project descriptions are general summaries. The original CVs, employer names, internal information, and client metrics are not published. Repository links lead to the public GitHub profile; not every described project has a public repository.
 
-Ejecuta `python3 -m http.server 8000` en la raíz del repositorio y abre `http://localhost:8000`.
+## Preview and publishing
 
-GitHub Pages publica desde `main`, carpeta raíz (`/`). `.nojekyll` mantiene la publicación estática, sin compilación ni paquetes externos. Los relojes, el cambio de acento y el diálogo requieren JavaScript; el perfil y los enlaces a GitHub siguen disponibles sin él. `script.js` usa los identificadores de elementos definidos en `index.html`; deben conservarse al editar estas funciones.
+Run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000`.
 
-## Enlaces de aplicaciones
+GitHub Pages publishes from the root (`/`) of `main`. `.nojekyll` keeps publishing static, without build steps or external packages. Clocks, the accent toggle, and the project dialog require JavaScript; profile and contact links remain available without it. `script.js` uses element IDs defined in `index.html`; keep them consistent when editing these features. Clock labels and formatting use English, with a 24-hour display.
 
-`404.html`, `deeplinks.html` y `.well-known/` conservan su función existente. Deben mantenerse al modificar la portada personal.
+## Application links
+
+`404.html`, `deeplinks.html`, and `.well-known/` retain their existing purpose. Preserve them when updating the personal homepage.

@@ -53,9 +53,7 @@ h1 { margin: 0 0 9px; font-size: 37px; line-height: 1.12; letter-spacing: -1.8px
 .icon-link { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #30415a; border-radius: 12px; color: #c3d1e5; transition: border-color .2s, color .2s, background .2s; }
 .icon-link svg { width: 22px; height: 22px; }
 .icon-link:hover { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); }
-.profile-repos { display: inline-flex; align-items: center; gap: 18px; font-size: 11px; min-height: 42px; color: var(--muted); }
-.profile-repos:hover, .dialog-link:hover { color: var(--accent); }
-.profile-repos > span { font-size: 17px; }
+.dialog-link:hover { color: var(--accent); }
 .portrait-wrap { position: relative; align-self: center; margin-top: 10px; }
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid #4a6273; border-radius: 22px; filter: saturate(.7); position: relative; }
 .portrait-ring { position: absolute; inset: -9px; border: 1px dashed #35d7c440; border-radius: 28px; transform: rotate(5deg); }
@@ -94,7 +92,7 @@ h2 { font-size: 19px; line-height: 1.3; letter-spacing: -.4px; font-weight: 550;
 .contact-card { grid-area: contact; display: flex; align-items: center; gap: 13px; padding: 24px; }
 .contact-orb { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--tag-bg), 0 0 20px #35d7c433; flex-shrink: 0; }
 .contact-card .tiny-label { display: block; color: var(--muted); font-size: 7px; margin-bottom: 8px; }
-.contact-card .card-title { font-size: 16px; }
+.contact-card .card-title { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .contact-card .link-arrow { margin-left: auto; font-size: 21px; }
 .note-card { grid-area: note; display: flex; align-items: center; gap: 15px; padding: 10px 20px; color: var(--muted); font-size: 11px; line-height: 1.7; }
 .note-card strong { color: #c7d3e2; font-weight: 400; }
@@ -137,7 +135,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .about-card { padding: 23px; }
   .about-card p { font-size: 11px; }
   .contact-card { padding: 20px; gap: 10px; }
-  .contact-card .card-title { font-size: 14px; }
   .about-signature { flex-wrap: wrap; }
   .stack-card, .time-card { padding: 22px; }
 }
@@ -186,7 +183,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .clock-line time { font-size: 33px; }
   .clock-zone { font-size: 10px; }
   .contact-card { min-height: 100px; padding: 24px 26px; gap: 15px; }
-  .contact-card .card-title { font-size: 17px; }
+  .contact-card .card-title { font-size: 14px; }
   .color-card { min-height: 86px; padding: 23px 26px; }
   .note-card { min-height: 75px; padding: 9px 20px; }
   .footer-card { padding: 23px 26px; }
