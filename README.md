@@ -1,21 +1,25 @@
-# Hipolyto · Web personal
+# Hipolyto Obeso · Web personal
 
 Sitio: https://hipolyto.github.io/
 
-Web estática en español, adaptable a móvil y sin dependencias de compilación.
+Portafolio en español con tarjetas, fondo oscuro y acentos turquesa. Presenta un perfil de ingeniería de IA, .NET y Azure sin listar empleadores ni clientes.
 
 ## Editar
 
-- `index.html`: presentación, secciones y enlaces.
-- `styles.css`: colores, tipografía y diseño adaptable.
+- `index.html`: presentación, habilidades, enlaces y descripciones de proyectos.
+- `styles.css`: diseño adaptable, colores y estados interactivos.
+- `script.js`: relojes local/UTC, botón de acento y apertura del diálogo de proyectos.
+- `assets/hipolyto.jpg`: foto tomada del perfil público de GitHub de Hipolyto.
 - `favicon.svg`: icono del sitio.
 
-Para una vista previa local, ejecuta `python3 -m http.server 8000` en la raíz del repositorio y abre `http://localhost:8000`.
+Las descripciones de proyectos son resúmenes generales. No se publican los CV originales, nombres de empleadores, información interna ni métricas de clientes. Los enlaces a repositorios apuntan al perfil público de GitHub; no todos los proyectos descritos tienen repositorio público.
 
-## Publicar
+## Vista previa y publicación
 
-GitHub Pages publica desde `main`, carpeta raíz (`/`). Los cambios enviados a esa rama se publican automáticamente. El archivo `.nojekyll` existente mantiene la publicación estática directa.
+Ejecuta `python3 -m http.server 8000` en la raíz del repositorio y abre `http://localhost:8000`.
 
-## Archivos de enlaces de aplicaciones
+GitHub Pages publica desde `main`, carpeta raíz (`/`). `.nojekyll` mantiene la publicación estática, sin compilación ni paquetes externos. Los relojes, el cambio de acento y el diálogo requieren JavaScript; el perfil y los enlaces a GitHub siguen disponibles sin él. `script.js` usa los identificadores de elementos definidos en `index.html`; deben conservarse al editar estas funciones.
 
-`404.html`, `deeplinks.html` y `.well-known/` conservan la configuración existente para enlaces de aplicaciones. La portada personal se sirve desde `index.html`; estos archivos tienen una función independiente y deben conservarse.
+## Enlaces de aplicaciones
+
+`404.html`, `deeplinks.html` y `.well-known/` conservan su función existente. Deben mantenerse al modificar la portada personal.
