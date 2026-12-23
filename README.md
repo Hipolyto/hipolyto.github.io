@@ -22,6 +22,8 @@ Run `python3 -m http.server 8000` from the repository root and open `http://loca
 
 GitHub Pages publishes from the root (`/`) of `main`. `.nojekyll` keeps publishing static, without build steps or external packages. Clocks, the accent toggle, and the project dialog require JavaScript; profile and contact links remain available without it. `script.js` uses element IDs defined in `index.html`; keep them consistent when editing these features. Clock labels and formatting use English, with a 24-hour display.
 
+The stylesheet and script URLs include a release version so returning visitors receive the matching assets. Update that version in `index.html` when changing these assets.
+
 ## Application links
 
 `404.html`, `deeplinks.html`, and `.well-known/` retain their existing purpose. Preserve them when updating the personal homepage.
